@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bingo Ballen Trekker</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f0f8ff;
+    padding: 20px;
+  }
+  h1 {
+    margin-bottom: 20px;
+  }
+  #currentBall {
+    font-size: 60px;
+    font-weight: bold;
+    margin: 30px 0;
+    color: #32cd32;
+  }
+  button {
+    padding: 15px 30px;
+    font-size: 20px;
+    cursor: pointer;
+    margin: 5px;
+  }
+  #drawnNumbers {
+    margin-top: 20px;
+  }
+  #drawnNumbers span {
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+    line-height: 50px;
+    margin: 5px;
+    border-radius: 50%;
+    background-color: #fff;
+    border: 2px solid #333;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h1>Bingo Ballen Trekker</h1>
+
+<div id="currentBall">?</div>
+<button onclick="drawBall()">Nieuwe Bal</button>
+<button onclick="resetGame()">Reset</button>
+
+<div id="drawnNumbers"></div>
+
+<script>
+let numbers = [];
+const maxNumber = 75;
+
+function drawBall() {
+  if(numbers.length >= maxNumber) {
+    alert("Alle nummers zijn getrokken!");
+    return;
+  }
+
+  let ball;
+  do {
+    ball = Math.floor(Math.random() * maxNumber) + 1;
+  } while(numbers.includes(ball));
+
+  numbers.push(ball);
+  document.getElementById('currentBall').textContent = ball;
+
+  // Voeg de bal toe aan de lijst
+  const span = document.createElement('span');
+  span.textContent = ball;
+  document.getElementById('drawnNumbers').appendChild(span);
+}
+
+function resetGame() {
+  numbers = [];
+  document.getElementById('currentBall').textContent = '?';
+  document.getElementById('drawnNumbers').innerHTML = '';
+}
+</script>
+
+</body>
+</html>
